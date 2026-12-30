@@ -1,0 +1,15 @@
+.DS_Store
+Thumbs.db
+_build/
+_build-dev/
+target/
+.mooncakes/
+.moonagent/
+.env
+.env.*
+*.sqlite3
+*.sqlite3-wal
+*.sqlite3-shm
+*.db
+*.db-wal
+*.db-shm
