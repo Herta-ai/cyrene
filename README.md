@@ -99,7 +99,8 @@ AI Agent 记忆与上下文赛道已经演化出多条清晰的技术流派。Cy
 | **Letta**（原 MemGPT） | **OS 虚拟内存分页** | 将上下文窗口抽象为可编辑 Core Memory 块，由 Agent 通过工具自主换入换出 | **重点借鉴**：保留可被 Agent 主动读写的 Working Memory / Core 块，同时保持 Cyrene 为轻量化、可插拔的上下文数据库而非绑定式 Agent Runtime |
 | **Cognee** | 知识图谱优先引擎 | 擅长将 PDF、代码、对话等多源异构内容映射为多跳实体关系图以支持深度关联推理 | 以轻量双向 `links`/`backlinks` + L0/L1 层级导航兼顾关联遍历与可控 Token 成本，避免重型图谱构建开销 |
 | **Supermemory** | 高吞吐上下文与记忆 API | 面向产品团队的极速多源知识接入与云端/边缘托管体验 | 专注**本地优先、单二进制自托管**与完全数据主权，同时借助 `ciallo` 架构保留平滑扩展至团队多租户集群的能力 |
-| **文件优先 MCP 流派**（如 `ai-memory` / `akitaonrails/ai-memory` / OpenViking 等） | Markdown + 虚拟文件系统 + MCP | 人类可直接审计编辑的透明文件真相源、零黑盒、与本地编码工具天然契合 | **重点借鉴**：确保零 LLM 配置下（纯文件 + FTS5/正则 + MCP）本身就是极速可用的本地知识记忆库；LLM 分层摘要与记忆演化作为按需增强层 |
+| **ai-memory 系列**（`alphaonedev/ai-memory-mcp` · `akitaonrails/ai-memory` · `scanadi/mcp-ai-memory`） | 单二进制 MCP / Git+Markdown / 衰减与关系图 | ① 单二进制同时提供 MCP + HTTP + CLI（SQLite 本地 / PG 企业）；② 普通 Markdown + Git 为唯一真相源、零 LLM 即可跑索引；③ 内置记忆衰减曲线与 `references`/`contradicts`/`extends` 关系边 | **重点借鉴**：同样走 MoonBit 原生单二进制（MCP + HTTP + CLI）路线；确保零 LLM 配置下（纯文件 + FTS5/正则 + MCP）即可极速可用，并在关系边与衰减评分上吸收其轻量设计 |
+| **文件系统上下文流派**（如 OpenViking 等） | 虚拟文件系统 + L0/L1/L2 分层 + MCP | 统一纳管记忆、知识文档、技能与会话，通过三层渐进加载与单次请求预算组装显著省 Token | 以 `mem://` 独立原创契约吸收「分层渐进加载 + 上下文组装」范式，结合 `unmbt/ciallo` 与纯 MoonBit 生态消除多语言运行时负担 |
 
 ---
 
