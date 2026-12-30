@@ -51,7 +51,7 @@ herta-ai/cyrene/
 | 要素 | `cyrene` 原创默认规范 | 可选兼容模式说明 |
 | :--- | :--- | :--- |
 | **URI 协议** | `mem://{scope}/{path}`（作用域：`user`、`agent`、`resources`、`buckets`、`system`，以及请求别名 `mem://~`） | 仅在开启可选插件兼容层时提供 URI 前缀映射配置，核心存储层统一只认 `mem://` |
-| **分层侧车文件** | `.abstract.md`（L0，默认 ≤256 字符）、`.overview.md`（L1，默认 ≤4000 字符），携带原创 YAML Frontmatter 规范 | 支持人工编辑 L0 后自动标记 `maintenance: manual` 免覆盖 |
+| **分层侧车文件** | `.abstract.md`（L0，默认 ≤256 字符）、`.overview.md`（L1，默认 ≤4000 字符），携带原创 YAML Frontmatter 规范；记忆文件支持可选 `valid_from` / `superseded_at` 时间软失效字段（借鉴 Bi-Temporal 范式） | 支持人工编辑 L0 后自动标记 `maintenance: manual` 免覆盖；零 LLM 配置下核心文件系统与 FTS5 检索仍可独立高速运行 |
 | **隐私占位符** | `{{mem_privacy:<owner>:mem://~/privacy/<cat>/<key>#/values/<field>}}` | 由 `mem-privacy` 统一扫描、封存与单遍无重扫还原 |
 | **配置文件** | 服务端 `cyrene.toml` / `cyrene.json`；CLI `mem.toml` / `mem.json`（均复用 `ciallo-config` 四级加载 + `${ENV}` 展开 + `Secret[T]`） | 支持 `CYRENE_CONFIG_FILE` / `MEM_CONFIG_FILE` 覆盖 |
 | **归档格式** | `.mempack`（基于 `hustcer/fzip` 的 ZIP64 流式归档，含 `manifest.json` + `records.jsonl` + `vectors.f32` + `files/`） | 防 zip-bomb 与路径穿越 |
