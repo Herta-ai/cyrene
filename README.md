@@ -1,22 +1,22 @@
 <div align="center">
 
-# 🌸 Cyrene（昔涟）
+# 🌸 Cyrene（昔涟）· Personal Edition
 
 **「如我所书，让每一段对话与知识化作永不消散的涟漪。」**  
-*As I've Written — A Native MoonBit Context & Memory Database for AI Agents.*
+*As I've Written — A Single-Binary Native MoonBit Local AI Memory & Hybrid RAG Engine.*
 
 <br/>
 
 ![Org](https://img.shields.io/badge/org-herta--ai-C084FC?style=flat-square)
 ![Language](https://img.shields.io/badge/MoonBit-v1.0.0--rc3%2B-8B5CF6?style=flat-square)
-![Powered By](https://img.shields.io/badge/powered%20by-unmbt%2Fciallo-EC4899?style=flat-square)
-![Protocol](https://img.shields.io/badge/protocol-mem%3A%2F%2F%20%C2%B7%20MCP%20%C2%B7%20REST-3B82F6?style=flat-square)
-![Mode](https://img.shields.io/badge/development-Strict%20Clean--Room-10B981?style=flat-square)
-![Status](https://img.shields.io/badge/status-Design%20%26%20Roadmap-F59E0B?style=flat-square)
+![Powered By](https://img.shields.io/badge/powered%20by-unmbt%2Fciallo%200.5-EC4899?style=flat-square)
+![Binary](https://img.shields.io/badge/single%20binary-mem.exe%20(%E2%89%A415MB)-3B82F6?style=flat-square)
+![Baseline](https://img.shields.io/badge/zero--LLM-ready%20out%20of%20the%20box-10B981?style=flat-square)
+![Status](https://img.shields.io/badge/status-Spec%20Ready%20%C2%B7%20Pre--M0-F59E0B?style=flat-square)
 
 <br/>
 
-[设计理念](#-核心特性与设计理念) · [命名体系](#-世界观与命名体系) · [行业对标](#-行业生态对标与设计借鉴) · [架构总览](#-系统架构) · [技术栈选型](#-技术底座与生态选型) · [实施路线图](#-分阶段实施路线图) · [洁净室声明](#-严格洁净室开发规范) · [完整文档](#-设计调研与实施文档)
+[项目简介](#-项目简介) · [命名体系](#-命名体系与使用预览) · [架构总览](#-系统架构) · [工作区拓扑](#-精简工作区拓扑) · [技术栈](#-技术底座与生态选型) · [路线图](#-分阶段路线图) · [合规边界](#-分级白名单合规规范) · [完整文档](#-设计规格与调研文档)
 
 </div>
 
@@ -24,83 +24,43 @@
 
 ## ✨ 项目简介
 
-**Cyrene（`herta-ai/cyrene`）** 是由 **`herta-ai`** 发起、基于 [`unmbt/ciallo`](https://github.com/unmbt/ciallo) 全栈框架打造的 **MoonBit 原生 AI Agent 上下文与长期记忆数据库**。
+**Cyrene Personal Edition（`herta-ai/cyrene`，单二进制入口 `mem.exe` / `mem`）** 是由 **`herta-ai`** 发起、基于 [`unmbt/ciallo`](https://github.com/unmbt/ciallo) 打造的 **零外部运行时依赖（无 Python / Node.js / Docker）、单可执行文件个人本地 AI 记忆与轻量混合 RAG 引擎**。
 
-当前 AI 编程助手与智能体的上下文管理普遍面临三大痛点：**记忆碎片化、Token 上下文冗余浪费、以及多语言运行时极其笨重**（动辄需要 Python + Rust + Node.js + C++ 混合部署）。Cyrene 旨在以 **MoonBit Native 单二进制** 给出更轻盈、更优雅的解法：
+相比动辄需要多语言进程拼装、强依赖外置 LLM 才能启动的重型记忆服务端，Cyrene 个人版将重心聚焦到极致的**本地工程体验**与**高信噪比上下文供给**：
 
-- 🗂️ **像管理文件一样管理 AI 记忆**：通过统一的 `mem://` 虚拟文件系统，把长期记忆（Memory）、知识文档（Resource）、技能包（Skill）、规则（Rule）与会话历史（Session）纳入同一棵清晰的目录树。
-- 📑 **L0 / L1 / L2 三层渐进式加载**：自动为目录与文档构建「摘要（Abstract）→ 概览（Overview）→ 原文（Detail）」三层视图，并在服务端按 Token 预算一步组装高信噪比上下文。
-- 🔌 **单进程双模接入（REST + MCP）**：原生集成 `ciallo-mcp`，同时提供 **Streamable HTTP `/mcp`**、**Stdio MCP** 与 **REST `/api/v1/*`**，开箱对接 Claude Code、Cursor、Codex、Antigravity 等主流 Agent 工具。
-- ⚡ **单二进制低开销，跨平台即开即用**：无 Python/Node 运行时负担，内置 SQLite WAL + FTS5 全文与嵌入式混合检索，从个人笔记本单机部署平滑扩展至团队多租户集群。
+- ⚡ **开箱零模型可用**：无需配置任何 API Key 或本地推理服务，即刻拥有中英文与代码标识符分词、SQLite FTS5/BM25 全文检索、确定性 L0/L1 文档与代码骨架提取、`[[双链]]` + 实体标签 1-Hop 关联扩散。
+- 📂 **本地真实 Markdown 为唯一真相源**：支持通过 `mem mount` 原地双向挂载 Obsidian Vault、Git 仓库或项目 `docs/`，不复制原文件、不污染原目录；单文件 SQLite WAL 为 100% 可重建派生索引。
+- 🧠 **宿主 Agent 主导记忆整理**：把复杂推理交给调用方前沿编码 Agent（Claude Code、Cursor、Codex、Antigravity），Cyrene 仅暴露 **7 个高正交、扁平 Portable Schema MCP 工具** + 原生单二进制 `mem hook`，并在服务端提供双时间线软失效、抗绕过脱敏、防记忆投毒与 50 步 `Undo Journal` 硬护栏。
+- 🔌 **Auto-Daemon 多窗口零冲突**：同时开启 5+ 个 IDE 窗口调用 `mem.exe mcp` 时自动复用同一个后台本地守护进程（Sidecar SQLite 锁 + 认证回环 `/mcp`），零 `SQLITE_BUSY`、零重复内存索引、Windows 一等公民支持。
+- 📈 **按需渐进增强且 100% Fail-Open**：一行配置即可接入本机 **Ollama Embedding** 解锁「BM25 + Int8 向量 + 1-Hop 图」混合检索，按需启用外部 Rerank API 或 Chat API；任意模型离线或超时自动无感退化回纯 BM25 模式，绝不阻塞工作流。
 
 ---
 
-## 🎀 世界观与命名体系
-
-Cyrene 采用「**主品牌立意 + 极简高频代号**」的双层设计，兼顾二次元辨识度与极客工程手感：
+## 🎀 命名体系与使用预览
 
 | 层次 | 命名 | 含义与使用场景 |
 | :--- | :--- | :--- |
-| **组织 / 发包域** | **`herta-ai`** | 黑塔 AI 基础设施生态（GitHub & `mooncakes.io`） |
-| **主品牌 / 仓库 / 服务端** | **`herta-ai/cyrene`**（昔涟） | 核心服务端 `cyrene`、架构与文档主品牌 |
-| **项目灵魂标语** | **「如我所书 · *As I've Written*」** | 记忆归档、知识沉淀与自我演化的核心理念 |
-| **URI 协议与命令行** | **`mem://`** & **`mem`**（迷迷） | 昔涟的忆灵化身！日常高频读写极其简短顺手（`mem ls`、`mem search`、`mem://~/memories/...`） |
-| **配置 / 隐私 / 归档** | `cyrene.toml` · `mem.toml` · `{{mem_privacy:...}}` · `.mempack` | 全链路独立原创的 Clean-Room 协议与格式规范 |
-
-### 命令行与路径一览（设计预览）
+| **组织 / 主品牌** | **`herta-ai/cyrene`**（昔涟 · *As I've Written*） | 核心仓库、架构品牌与桌面端愿景 |
+| **单二进制与 URI** | **`mem.exe` / `cyrene.exe`** & **`mem://`** | 双薄壳入口防撞名（`moon install herta-ai/cyrene/cmd/mem` 或 `cmd/cyrene`）；高频路径 `mem://~/memories/...`、`mem://resources/<alias>/...`、`mem://~/skills/...` 及 6-hex `#docid` |
+| **默认主目录与自定义** | `~/.herta-ai/cyrene/` · `$CYRENE_HOME` · `[storage]` · `.mempack` | 组织命名空间隔离防撞；支持 `--home`、`$CYRENE_HOME` 及 `config.toml` `[storage]` 将 `memories_dir` / `data_dir` 自由迁至 D 盘或 Obsidian 同步盘 |
 
 ```bash
-# 1. 启动 Cyrene 本地服务端（同时暴露 REST API 与 /mcp）
-cyrene serve --config cyrene.toml
+# 1. 交互式向导：自动为 Claude Code / Cursor / Codex 配置 MCP、SKILL.md 与原生 Hook
+mem init
 
-# 2. 用迷迷（mem CLI）像本地终端一样浏览与检索上下文
-mem ls mem://~/memories/
-mem read mem://~/memories/profile.md
-mem search "MoonBit 异步取消与生命周期最佳实践" --mode context --max-tokens 4000
+# 2. 原地挂载本地笔记库或代码文档（不复制文件，遵循 .gitignore）
+mem mount D:/notes/obsidian-vault vault
+mem mount D:/project/my-app/docs my-app-docs --readonly
 
-# 3. 导入知识文档（自动切分并异步生成 L0/L1 分层摘要与混合索引）
-mem add-resource ./architecture-notes.pdf --to mem://resources/notes/
+# 3. 命令行极速检索与按行精读（零模型可用）
+mem search "core/async 取消与超时陷阱" --explain
+mem read mem://~/memories/experiences/ciallo-async.md --start-line 1 --end-line 60
 
-# 4. 隐私凭据安全注入：自动替换占位符并实时遮罩子进程日志中的明文密钥
-mem privacy run --env API_KEY='{{mem_privacy:me:mem://~/privacy/credential/openai#/values/key}}' -- ./deploy.sh
+# 4. 误操作一键回滚与健康自检
+mem undo
+mem doctor
+mem cleanup
 ```
-
----
-
-## 🌟 核心特性与设计理念
-
-1. **统一 `mem://` 上下文文件系统**
-   - 清晰的命名空间隔离：`mem://user/<uid>/`（支持请求期 `mem://~/` 别名）、`mem://resources/`、`mem://agent/`、`mem://buckets/`、`mem://system/`。
-   - 支持路径锁（精确锁 / 目录树锁）、多租户目录级 ACL、标签与属性元数据、以及基于 ZIP64 的 `.mempack` 导入导出。
-2. **分层上下文与单次请求组装（Context Assembler）**
-   - 侧车文件 `.abstract.md`（L0）与 `.overview.md`（L1）携带结构化 YAML Frontmatter，追踪新鲜度并保护人工修订内容。
-   - 结合语义向量、BM25 全文、路径前缀 `DirIndex` 与 Roaring Bitmap 预过滤、时间衰减、跨轮去重账本与 Token 预算裁剪，单次请求即可返回可直接注入 Prompt 的精选上下文。
-3. **纯 MoonBit 多格式文档解析与异步语义流水线**
-   - 原生支持 Markdown、PDF、Office（DOCX/XLSX/PPTX）、CJK 优化网页正文提取（Readability）与代码仓库；复杂 OCR/音视频预留可选外部解析 Sidecar 接口。
-   - 解耦「解析落盘（零 LLM）」与「自底向上 DAG 异步语义生成」，支持任务追踪、失败重试与取消。
-4. **会话工作记忆与长期记忆自演化**
-   - 支持多形态消息（Text / Context / Image / Tool）与超大工具输出自动外置；
-   - 轮次感知保留（Turn-Aware Retention）+ 守卫式结构化 **Working Memory** + 两阶段提交（同步归档 + 异步抽取）+ 空闲自动提交；
-   - 模板化记忆分类（`profile`、`preferences`、`entities`、`events`、`experiences` 等）配合 ReAct + PatchMerge 抽取循环与双向关联链接（`links`/`backlinks`）。
-5. **隐私凭据隔离与静态加密**
-   - 版本化凭据库 + Aho-Corasick 毫秒级多模式脱敏 + 结构化 JSON/YAML 安全改写；
-   - 基于 `ciallo-security` `AeadKeyRing` 的 AES-256-GCM + HKDF-SHA256 按账户信封加密。
-
----
-
-## 🔭 行业生态对标与设计借鉴
-
-AI Agent 记忆与上下文赛道已经演化出多条清晰的技术流派。Cyrene 在坚持 **Strict Clean-Room 独立原创** 的前提下，横向参考各流派的公开范式长板，力求在「**人类可读透明性**」「**单二进制极简部署**」与「**检索/演化智能度**」之间取得最佳平衡：
-
-| 代表项目 / 流派 | 核心范式 | 代表性亮点 | Cyrene 的差异化定位与吸收灵感 |
-| :--- | :--- | :--- | :--- |
-| **Mem0 / OpenMemory** | 向量 + 可选图谱 + LLM 事实抽取 | 生态成熟、开箱即用的用户/会话/Agent 个性化事实记忆；OpenMemory 主打本地 MCP | 弥补扁平 Fact List 对大型文档树/代码库/技能包管理偏弱的短板，用 `mem://` 目录树统一承载 |
-| **Zep / Graphiti** | **双时间线知识图谱**（Bi-Temporal KG） | 事实变更时采用时间戳**软失效**而非硬删除，支持回溯「过去某刻 vs 当下」的事实真相，检索延迟极低 | **重点借鉴**：在记忆文件 Frontmatter 引入可选 `valid_from` / `superseded_at` 软失效字段，以极低复杂度获得时间感知能力 |
-| **Letta**（原 MemGPT） | **OS 虚拟内存分页** | 将上下文窗口抽象为可编辑 Core Memory 块，由 Agent 通过工具自主换入换出 | **重点借鉴**：保留可被 Agent 主动读写的 Working Memory / Core 块，同时保持 Cyrene 为轻量化、可插拔的上下文数据库而非绑定式 Agent Runtime |
-| **Cognee** | 知识图谱优先引擎 | 擅长将 PDF、代码、对话等多源异构内容映射为多跳实体关系图以支持深度关联推理 | 以轻量双向 `links`/`backlinks` + L0/L1 层级导航兼顾关联遍历与可控 Token 成本，避免重型图谱构建开销 |
-| **Supermemory** | 高吞吐上下文与记忆 API | 面向产品团队的极速多源知识接入与云端/边缘托管体验 | 专注**本地优先、单二进制自托管**与完全数据主权，同时借助 `ciallo` 架构保留平滑扩展至团队多租户集群的能力 |
-| **ai-memory 系列**（`alphaonedev/ai-memory-mcp` · `akitaonrails/ai-memory` · `scanadi/mcp-ai-memory`） | 单二进制 MCP / Git+Markdown / 衰减与关系图 | ① 单二进制同时提供 MCP + HTTP + CLI（SQLite 本地 / PG 企业）；② 普通 Markdown + Git 为唯一真相源、零 LLM 即可跑索引；③ 内置记忆衰减曲线与 `references`/`contradicts`/`extends` 关系边 | **重点借鉴**：同样走 MoonBit 原生单二进制（MCP + HTTP + CLI）路线；确保零 LLM 配置下（纯文件 + FTS5/正则 + MCP）即可极速可用，并在关系边与衰减评分上吸收其轻量设计 |
-| **文件系统上下文流派**（如 OpenViking 等） | 虚拟文件系统 + L0/L1/L2 分层 + MCP | 统一纳管记忆、知识文档、技能与会话，通过三层渐进加载与单次请求预算组装显著省 Token | 以 `mem://` 独立原创契约吸收「分层渐进加载 + 上下文组装」范式，结合 `unmbt/ciallo` 与纯 MoonBit 生态消除多语言运行时负担 |
 
 ---
 
@@ -108,101 +68,109 @@ AI Agent 记忆与上下文赛道已经演化出多条清晰的技术流派。Cy
 
 ```mermaid
 flowchart TB
-  CLI["mem CLI (单二进制)"] -->|REST /api/v1/*| API
-  Agents["AI Agents / IDE<br/>Claude Code · Cursor · Codex · Antigravity"] -->|Streamable HTTP /mcp<br/>或 Stdio MCP| MCP
-  UI["Web Studio / SDK"] -->|REST & SSE| API
+  IDE["AI Agents / IDE<br/>Claude Code · Cursor · Codex · Antigravity"]
+  CLI["mem CLI / mem hook<br/>(cac + clack · 原生单二进制)"]
 
-  subgraph Cyrene["herta-ai/cyrene (MoonBit Native · Powered by unmbt/ciallo)"]
+  IDE -->|"Stdio JSON-RPC<br/>(mem.exe mcp)"| Bridge["Stdio ↔ HTTP 轻转发桥<br/>(&lt;3MB · stdout 零污染)"]
+  CLI -->|"CLI / Hook"| Bridge
+  Bridge -->|"自动唤醒 + Bearer Token<br/>127.0.0.1:&lt;port&gt;/mcp"| Daemon
+
+  subgraph Daemon["mem.exe daemon (单实例本地守护 · Auto-Daemon)"]
     direction TB
-    API["cyrene-api<br/>路由 · 9阶段管道 · 多租户鉴权 · OpenAPI"]
-    MCP["cyrene-mcp<br/>ciallo-mcp (Streamable HTTP / Stdio + Portable Schema)"]
+    HTTP["ciallo-native HTTP + ciallo-mcp<br/>Loopback DNS 防护 · 7 核心工具 · 认证 /shutdown"]
 
-    subgraph Bundles["核心业务 CapabilityBundles"]
-      VFS["mem-vfs & mem-uri<br/>mem:// · Local/S3FS · PathLock · ACL · .mempack"]
-      RET["mem-retrieve<br/>find / search / ContextAssembler / Rerank"]
-      SES["mem-session<br/>Working Memory · 两阶段提交 · 记忆抽取循环"]
-      ING["mem-ingest<br/>文档解析 · 分层切分 · 自底向上 L0/L1 DAG"]
-      PRV["mem-privacy<br/>Aho-Corasick 脱敏 · 凭据库 · AeadKeyRing"]
+    subgraph Core["核心业务域 (纯 MoonBit · core/async)"]
+      ENG["mem-engine<br/>容错 FTS5 + 加权 RRF + 1-Hop (Hub-IDF/收敛)<br/>Coverage-First 精确渲染 ContextAssembler"]
+      VFS["mem-vfs & mem-parse<br/>原地挂载 · 5s racily-clean · 两轮删档熔断<br/>平方衰减分块 · L0/L1 · Windows 原子写 · 50步 Undo"]
+      SEC["mem-redact & mem-core<br/>Sanitized[T] 抗绕过脱敏 · Origin/Trust 防投毒<br/>YieldBudget · 双时间线"]
+      AI["mem-ai (纯可选 · 100% Fail-Open)<br/>Ollama/OpenAI Embedding · 可选 Rerank & Chat"]
     end
 
-    subgraph Infra["底层引擎与外部协议"]
-      IDX["mem-index<br/>moonsearch/pounce + Roaring + DirIndex + FTS5"]
-      AI["mem-ai<br/>ciallo ResilientHttpClient + SSE + json_repair"]
-      DATA["ciallo 数据与治理<br/>SQLite WAL · Blob · Queue/Cron · Lifecycle · OTel"]
-    end
+    STORE["mem-store (单文件 SQLite WAL + FTS5 触发器)<br/>files · chunks · chunks_fts · embedding_cache(Int8)<br/>edges(有向/对称) · entity_mentions · memory_lineage"]
+    DISK["本地真实 Markdown 目录<br/>~/.mem/memories/ · Obsidian · Git 仓库"]
 
-    API --> Bundles
-    MCP --> Bundles
-    Bundles --> IDX
-    Bundles --> AI
-    Bundles --> DATA
+    HTTP --> ENG & VFS & SEC
+    ENG --> STORE & AI
+    VFS <--> DISK
+    VFS --> STORE
   end
+```
+
+---
+
+## 🧩 精简工作区拓扑
+
+9 个高内聚纯 MoonBit 库包 + 2 个 3 行薄壳可执行入口（新版 `moon.work` / `moon.mod` / `moon.pkg` DSL）：
+
+```text
+herta-ai/cyrene/
+├── moon.work
+├── AGENTS.md
+├── docs/
+│   ├── REQUIREMENTS.md          # 产品与系统需求规格
+│   ├── IMPLEMENTATION_PLAN.md   # 底层架构、SQLite Schema 与七大核心机制
+│   ├── ROADMAP.md               # Pre-1/Pre-2 补丁与 Milestone 0–3 执行手册
+│   ├── INFRASTRUCTURE_AUDIT.md  # unmbt/ciallo 0.5 + cac + clack + mooncakes 实盘核验
+│   └── references/              # 4 个 MIT/Apache-2.0 参考仓库洁净室拆解笔记
+├── packages/
+│   ├── mem-core/                # [0-IO] mem:// URI、#docid、Frontmatter、TrustClass、YieldBudget、${ENV} 配置展开
+│   ├── mem-redact/              # [0-IO] 类型级 Sanitized[T]、零宽/JSON转义影子视图、Aho-Corasick + Regexp
+│   ├── mem-vfs/                 # 原地挂载表、racily-clean 快对账、两轮删档熔断、Windows 退避原子写、50 步 Undo
+│   ├── mem-parse/               # CRLF/BOM 预处理、代码块屏蔽、平方衰减分块、确定性 L0/L1、PDF/Office/Readability
+│   ├── mem-store/               # SQLite WAL + FTS5 触发器、Int8 向量缓存与 GC、有向/对称边、实体倒排、血缘表
+│   ├── mem-ai/                  # 基于 NativeHttpClient + @resilience (含 429 重试)：可选 Embedding/Rerank/Chat
+│   ├── mem-engine/              # 容错 FTS5 + 加权 RRF + 作用域优先 1-Hop + 位置感知 Rerank + ContextAssembler
+│   ├── mem-mcp/                 # ciallo-mcp Portable 拍平、7 核心工具、Origin 防投毒中和与硬护栏
+│   └── mem-cli/                 # 共享 CLI / clack 向导 / Auto-Daemon / Stdio↔HTTP 桥 / 原生 hook / C native-stub
+└── cmd/
+    ├── mem/                     # 薄壳入口 mem.exe（3 行调用 @mem_cli.run(bin_name="mem")）
+    └── cyrene/                  # 备选防撞名入口 cyrene.exe（3 行调用 @mem_cli.run(bin_name="cyrene")）
 ```
 
 ---
 
 ## 🧰 技术底座与生态选型
 
-本项目以 **`unmbt/ciallo`（Native 目标，标准库 `moonbitlang/core/async`）** 为核心框架底座，严格执行 **`core/async` 运行时防火墙**（不引入依赖第三方 `moonbitlang/async` 的外部包），充分复用 `mooncakes.io` 实盘核验通过的零依赖/纯同步开源组件：
+严格执行 **`moonbitlang/core/async` 依赖防火墙**（零第三方 `moonbitlang/async` 冲突）：
 
-| 层次 | 选型组件 | 作用说明 |
+| 层次 | 已核验选型组件 | 用途说明 |
 | :--- | :--- | :--- |
-| **Web / MCP / 治理底座** | [`unmbt/ciallo`](https://github.com/unmbt/ciallo)（`ciallo`、`ciallo-native`、`ciallo-mcp`、`ciallo-security`、`ciallo-resilience`、`ciallo-config`、`ciallo-log`、`ciallo-actuator`、`ciallo-otel`、`ciallo-testing`） | 覆盖 ~65%–70% 的 HTTP、MCP（HTTP+Stdio）、鉴权加密、限流熔断、配置与可观测性基础设施 |
-| **持久化、队列与对象存储** | `ciallo-driver-sqlite`（内置 `sqlite3.c` WAL + 拟启 FTS5）、`ciallo-blob`（FS/S3）、`ciallo-queue` & `CronRunner`、后期可选 `ciallo-driver-pg` & `ciallo-redis` | 元数据、任务追踪、异步队列、定时调度与多副本扩展 |
-| **检索与位图（`mooncakes.io`）** | `Gelisi/moonsearch`、`duobei/pounce`、`huanguan-Q/roaring` | 零依赖 CJK/EN 分词、BM25F、HNSW/SIMD 向量索引与 Roaring Bitmap 过滤 |
-| **文档与文本（`mooncakes.io`）** | `moonbitlang/office`（`pdflite`/`pdf2md`/`ooxml`）、`ZSeanYves/markitdown`、`fatedawn/readability`、`yuxuan-fan/moonmark`、`bobzhang/yaml`、`ZSeanYves/moonjinja`、`hustcer/fzip` | 零 Python 依赖覆盖 PDF/Office/CJK 网页/Markdown 解析、YAML、Jinja 模板与流式 ZIP64 |
-| **安全、匹配与测试（`mooncakes.io`）** | `helios-house/aho-corasick`、`moonbitlang/regexp`、`moonbitstack/moonglob`、`bobzhang/difflib`、`ZSY2221/json_repair`、`weopqrst/mooncassette` | 隐私多模式扫描、RE2 线性正则、`.gitignore` Glob、补丁比对、LLM JSON 修复与离线录制回放 |
-| **核心自研层** | `mem-ai`（基于 `ciallo` `ResilientHttpClient`）+ 多租户路径感知向量过滤层 + 全部业务模块 | 统一 OpenAI/Anthropic/Ollama/Rerank 协议；多租户 `DirIndex`/ACL/时间衰减与记忆引擎 |
+| **HTTP / MCP / SQLite / 治理** | `unmbt/ciallo@0.5.0`（`ciallo`、`ciallo-native`、`ciallo-mcp` 4 包栈、`ciallo-driver-sqlite`、`ciallo-config`、`ciallo-log`、`ciallo-resilience`、`ciallo-testing`） | SQLite `3.45.1`（内置 FTS5+JSON1）WAL 读写分离池、`127.0.0.1:0` 动态端口、Loopback DNS 防护、Stdio MCP、Stderr 日志 |
+| **CLI 与交互向导** | `unmbt/cac@0.1.3` + `unmbt/clack@0.4.1` | 异步子命令分发、`mem init` 交互式向导与 `mem doctor` 诊断任务流 |
+| **分词、检索与位图** | `Gelisi/moonsearch@0.9.0` + `huanguan-Q/roaring@0.1.3`（高规模按需切 `duobei/pounce@0.2.0`） | 零依赖 CJK/EN 与代码标识符分词、本地向量检索与作用域位图预过滤 |
+| **文档、YAML 与文本安全** | `yuxuan-fan/moonmark@0.37.0`、`bobzhang/yaml@0.1.3`、`bobzhang/difflib@0.2.3`、`moonbitstack/moonglob@0.4.0`、`helios-house/aho-corasick@0.4.0`、`moonbitlang/regexp@0.3.7` | AST 标题树与代码块屏蔽、Frontmatter、锚点 Patch、`.gitignore` 过滤、写前抗绕过脱敏 |
+| **多格式、备份与离线测试** | `moonbitlang/office@0.3.12`、`ZSeanYves/markitdown@0.11.0`、`fatedawn/readability@0.2.1`、`ZSY2221/json_repair@0.5.0`、`hustcer/fzip@0.10.0`、`weopqrst/mooncassette@0.10.0` | 纯 MoonBit PDF/Office/中文网页解析、`.mempack` ZIP64、可选 Dream 输出修复与无模型 CI 录制回归 |
 
 ---
 
-## 🗺️ 分阶段实施路线图
+## 🗺️ 分阶段路线图
 
-> 详细任务拆分、模块拓扑、`ciallo` 前置增强与开放议题见 [docs/08-implementation-roadmap.md](./docs/08-implementation-roadmap.md)，后续可根据开发节奏随时调整。
+> 详细验收标准（DoD）与任务拆解见 [docs/ROADMAP.md](./docs/ROADMAP.md)。
 
-- **🔧 前置增强（`unmbt/ciallo`）**
-  - `ciallo-driver-sqlite` 启用 `-DSQLITE_ENABLE_FTS5`；
-  - `ciallo-mcp/protocol` 补齐 Portable JSON Schema 拍平器（兼容 Gemini 等严格工具协议）；
-  - 确立 Native 单线程事件循环的 CPU 密集计算让出规范（`@async.pause()` / 异步队列隔离）。
-- **🌱 Phase 0 — 骨架、VFS 与 MCP 最小闭环**
-  - 初始化 `moon.work` 工作区，实现 `mem-uri`、`LocalFS` + `PathLock`、`dev`/`api_key` 鉴权、SQLite WAL + FTS5；
-  - 暴露 REST 文件读写与 `/mcp`（Streamable HTTP + Stdio）首批 9 个工具（`list`/`tree`/`read`/`write`/`edit`/`rm`/`mv`/`grep`/`glob`），配极简 `mem` CLI。
-- **🔍 Phase 1 — AI 客户端、混合检索与文档分层入库**
-  - 实现 `mem-ai`（OpenAI/Ollama/Anthropic/Rerank + `json_repair`）与 `mem-index`（混合检索 + `DirIndex` + Roaring + 时间衰减）；
-  - 打通 Markdown/PDF/Office/Readability 文档入库与自底向上 L0/L1 异步语义队列；
-  - 上线 `find` 与 `search(mode="context")` 单次请求上下文组装器，引入 `mooncassette` 离线 CI 回归。
-- **🧠 Phase 2 — 会话记忆自演化与隐私凭据库**
-  - 实现 Message Part 与超大工具输出外置、Turn-Aware 保留、Working Memory、两阶段提交与空闲自动提交；
-  - 落地模板化记忆抽取（`profile`/`preferences`/`entities`/`events`/`experiences`）与双向链接；
-  - 完成版本化隐私库、Aho-Corasick 脱敏、`AeadKeyRing` 加密与 `mem privacy run`。
-- **🚀 Phase 3 — 生产硬化与生态扩展**
-  - `.mempack` 流式备份恢复、多租户 Admin/ACL、可选 `pgvector` + Redis 多副本集群、外部解析 Sidecar 接口、外部 MCP Broker 与静态管理台挂载。
+- **🔧 前置补丁（`unmbt/ciallo@0.5.0`，Day 1）**：为 `driver-sqlite` 补齐 FTS5/JSON1/BLOB 回归单测与显式 `cc-flags`；为 `ciallo-mcp/protocol` 新增 4-target `flatten_portable_schema`。
+- **🌱 Milestone 0（Week 1）— 单 `.exe` 骨架与零模型 BM25 闭环**：初始化 `moon.work`，交付原地挂载、5s racily-clean + 删档熔断、平方衰减分块、SQLite WAL + FTS5 触发器、Auto-Daemon 与 4 个只读 MCP 工具。
+- **🧠 Milestone 1（Week 2）— Agent 记忆整理、1-Hop 图与安全硬护栏**：上线 `mem-redact` 抗绕过脱敏、Windows 退避原子写 + 50 步 `Undo Journal`、有向/对称边 + Hub-IDF 1-Hop 扩散、完整 `ContextAssembler`、3 个写/回滚工具以及 `mem init` / `mem doctor` / 原生 `mem hook`。
+- **🔮 Milestone 2（Week 3）— 可选 Ollama 向量与多格式入库**：上线 `mem-ai`（`429`/熔断/Fail-Open）、`ChunkHash` Int8 向量缓存 + 加权 RRF + 位置感知 Rerank、纯 MoonBit PDF/Office/中文网页入库与 `mooncassette` 离线 CI。
+- **🌙 Milestone 3（Week 4+，按需）— 两级 `mem dream`、`.mempack` 与 `Cyrene Desktop`**：零 LLM Tier-1 + 可选 Chat API Tier-2 整理（默认 `--dry-run`）、流式备份及基于 `unmbt/kaguya` 的原生桌面工作台。
 
 ---
 
-## 🛡️ 严格洁净室开发规范（Strict Clean-Room）
+## 🛡️ 分级白名单合规规范
 
-本项目实行严格的 **两阶段洁净室（Clean-Room）开发防火墙**（详见仓库级约束 [AGENTS.md](./AGENTS.md)）：
-
-1. **阶段 A（规范提炼期，已完成）**：仅做公开范式与功能边界的宏观分析，提炼抽象化的需求规格与工程选型文档沉淀于 `docs/`。
-2. **阶段 B（洁净室实现期）**：
-   - 本仓库内**物理零包含**任何第三方参考项目源码；
-   - 实现阶段所有开发者与 AI Agent **严禁读取、复制、改写或翻译**任何第三方参考项目的源代码、提示词模板或私有配置；
-   - 全部代码、数据模型、提示词与测试均仅依据本项目自有 `docs/` 设计文档与公开协议标准，以 MoonBit 惯用风格独立原创实现。
+详见仓库级约束 [AGENTS.md](./AGENTS.md)：
+- ❌ **严格封禁**：严禁下载或读取任何 AGPL-3.0 或附加反改写限制项目源码（包括但不限于 `OpenViking`、`basic-memory`、`khoj`）。
+- ✅ **宽松协议只读借鉴（仓库外 `../cyrene-refs/`）**：本组织 `unmbt/*` 基础设施及已核验的 MIT/Apache-2.0 仓库（`ai-memory`、`qmd`、`mcp-memory-service`、`LightRAG`），仅借鉴公开架构模式、Schema 与数学公式，严禁跨语言机械翻译。
 
 ---
 
-## 📚 设计调研与实施文档
+## 📚 设计规格与调研文档
 
-- 📖 [docs/README.md](./docs/README.md) — 文档总览与核心结论
-- 🏛️ [docs/01-architecture-and-storage.md](./docs/01-architecture-and-storage.md) — 核心架构、虚拟文件系统与向量存储范式
-- 🔎 [docs/02-retrieval-parsing-and-models.md](./docs/02-retrieval-parsing-and-models.md) — 检索引擎、文档解析入库与模型抽象
-- 🧠 [docs/03-sessions-memory-privacy-and-services.md](./docs/03-sessions-memory-privacy-and-services.md) — 会话生命周期、记忆演化、隐私库与后台服务
-- 🌐 [docs/04-server-api-auth-gateway-and-ops.md](./docs/04-server-api-auth-gateway-and-ops.md) — HTTP 服务端、多租户鉴权、Gateway 与部署拓扑
-- 🔌 [docs/05-cli-mcp-plugins-and-ecosystem.md](./docs/05-cli-mcp-plugins-and-ecosystem.md) — CLI、MCP 工具集、Agent 插件与生态分层
-- 🧩 [docs/06-ciallo-feasibility-and-gap-analysis.md](./docs/06-ciallo-feasibility-and-gap-analysis.md) — 基于 `unmbt/ciallo` 的可行性评估与三层能力缺口
-- 🧁 [docs/07-mooncakes-ecosystem-audit.md](./docs/07-mooncakes-ecosystem-audit.md) — `mooncakes.io` 全量基础库实盘选型与避坑清单
-- 🗺️ [docs/08-implementation-roadmap.md](./docs/08-implementation-roadmap.md) — `herta-ai/cyrene` 洁净室实施蓝图与工程建议
+- 📖 [docs/README.md](./docs/README.md) — 文档总索引与阅读顺序
+- 📋 [docs/REQUIREMENTS.md](./docs/REQUIREMENTS.md) — 产品与系统需求规格说明书
+- 🏗️ [docs/IMPLEMENTATION_PLAN.md](./docs/IMPLEMENTATION_PLAN.md) — 技术架构、SQLite Schema 与七大底层机制规约
+- 🗺️ [docs/ROADMAP.md](./docs/ROADMAP.md) — Pre-1/Pre-2 补丁与 Milestone 0–3 执行手册
+- 🔍 [docs/INFRASTRUCTURE_AUDIT.md](./docs/INFRASTRUCTURE_AUDIT.md) — `unmbt/ciallo@0.5.0` / `cac` / `clack` 与 `mooncakes.io` 实盘核验
+- 🧪 [docs/references/README.md](./docs/references/README.md) — 4 个 MIT/Apache-2.0 参考仓库洁净室拆解与融合决策矩阵
 
 ---
 
