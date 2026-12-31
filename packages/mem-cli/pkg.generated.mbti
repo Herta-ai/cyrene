@@ -1,0 +1,102 @@
+// Generated file, DON'T EDIT IT
+package "herta-ai/cyrene/packages/mem-cli"
+
+import {
+  "herta-ai/cyrene/packages/mem-core",
+  "herta-ai/cyrene/packages/mem-vfs",
+  "moonbitlang/core/debug",
+  "moonbitlang/core/json",
+  "unmbt/cac",
+  "unmbt/ciallo-log",
+  "unmbt/clack/prompts",
+}
+
+// Values
+pub fn append_rolling_log(String, String, Int64) -> Unit
+
+pub fn build_cli(bin_name? : String) -> @cac.CAC
+
+pub fn current_exe_path() -> String
+
+pub fn current_pid() -> Int32
+
+pub fn daemon_db_path(String) -> String
+
+pub fn daemon_db_path_for(String, @mem-core.CyreneConfig) -> String
+
+pub fn daemon_log_path(String) -> String
+
+pub fn daemon_log_path_for(String, @mem-core.CyreneConfig) -> String
+
+pub fn daemon_state_path(String) -> String
+
+pub async fn dispatch_command(@cac.Context, bin_name? : String) -> Unit
+
+pub async fn ensure_daemon_running(String) -> DaemonState?
+
+pub fn extract_last_turn_from_jsonl(String) -> (String?, String?)
+
+pub fn make_daemon_logger(String, min_level? : @ciallo-log.LogLevel, max_bytes? : Int64) -> @ciallo-log.Logger
+
+pub fn make_stderr_logger(min_level? : @ciallo-log.LogLevel) -> @ciallo-log.Logger
+
+pub fn now_epoch_sec() -> Int64
+
+pub async fn probe_daemon(DaemonState, timeout_ms? : Int32) -> Bool
+
+pub fn random_bytes(Int32) -> Bytes
+
+pub async fn read_daemon_state(String) -> DaemonState?
+
+pub fn render_agent_integration_snippet(String, String) -> String
+
+pub fn render_managed_instructions() -> String
+
+pub fn render_skill_md() -> String
+
+pub fn resolve_home_dir(@cac.Context) -> String
+
+pub async fn run(bin_name? : String) -> Unit
+
+pub async fn run_daemon(String, @mem-core.CyreneConfig, port? : Int32, idle_timeout_sec? : Int32) -> Unit
+
+pub async fn run_doctor(String, @mem-core.CyreneConfig, json_output? : Bool) -> Unit
+
+pub async fn run_hook(String, @mem-core.CyreneConfig, String, String, source? : String, transcript_path? : String) -> String
+
+pub async fn run_init_wizard(String, non_interactive? : Bool, agent? : String, memories_dir? : String, data_dir? : String, bin_name? : String, session? : @prompts.Session) -> Unit
+
+pub async fn run_mcp_stdio(String, @mem-core.CyreneConfig, direct? : Bool) -> Unit
+
+pub fn spawn_detached_daemon(String, String, String) -> Int32
+
+pub async fn stop_daemon(String) -> Bool
+
+pub fn upsert_managed_block(String, String) -> String
+
+pub async fn write_daemon_state(String, DaemonState) -> Unit raise @mem-vfs.VfsError
+
+// Errors
+
+// Types and methods
+#derive(Eq, @debug.Debug)
+pub(all) struct DaemonState {
+  pid : Int32
+  port : Int32
+  token : String
+  exe_path : String
+  started_at : Int64
+}
+pub fn DaemonState::from_json(@json.Json) -> Self?
+pub fn DaemonState::to_json(Self) -> @json.Json
+
+pub struct RollingFileSink {
+  log_path : String
+  max_bytes : Int64
+}
+pub fn RollingFileSink::new(String, max_bytes? : Int64) -> Self
+pub impl @ciallo-log.LogSink for RollingFileSink
+
+// Type aliases
+
+// Traits

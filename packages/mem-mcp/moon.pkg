@@ -1,0 +1,26 @@
+import {
+  "moonbitlang/core/json",
+  "unmbt/webstd/http",
+  "unmbt/ciallo/core",
+  "unmbt/ciallo-mcp" @ciallo_mcp,
+  "unmbt/ciallo-mcp/protocol" @mcp_protocol,
+  "unmbt/ciallo-mcp/http" @mcp_http,
+  "herta-ai/cyrene/packages/mem-core" @mem_core,
+  "herta-ai/cyrene/packages/mem-engine" @mem_engine,
+}
+
+import {
+  "moonbitlang/core/async",
+  "moonbitlang/core/async/fs",
+  "unmbt/ciallo-testing" @testing,
+  "herta-ai/cyrene/packages/mem-mcp" @mem_mcp,
+} for "test"
+
+supported_targets = "-all+native"
+
+options(
+  "allow-experimental-packages": [
+    "moonbitlang/core/async",
+    "moonbitlang/core/async/fs",
+  ],
+)

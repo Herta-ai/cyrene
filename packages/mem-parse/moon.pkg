@@ -1,0 +1,10 @@
+import {
+  "moonbitlang/core/encoding/utf8",
+  "unmbt/webstd/crypto",
+  "Gelisi/moonsearch/tokenizer",
+  "fatedawn/readability",
+}
+
+import {
+  "herta-ai/cyrene/packages/mem-parse" @mem_parse,
+} for "test"

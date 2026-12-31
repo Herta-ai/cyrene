@@ -1,0 +1,7 @@
+import {
+  "herta-ai/cyrene/packages/mem-cli" @mem_cli,
+}
+
+supported_targets = "-all+native"
+
+pkgtype(kind: "executable")

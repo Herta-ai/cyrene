@@ -1,0 +1,32 @@
+import {
+  "moonbitlang/core/async",
+  "moonbitlang/core/async/fs",
+  "moonbitlang/core/async/io",
+  "moonbitlang/core/async/stdio",
+  "moonbitlang/core/encoding/utf8",
+  "moonbitlang/core/json",
+  "unmbt/cac",
+  "unmbt/clack",
+  "unmbt/webstd/crypto",
+  "unmbt/webstd/http",
+  "unmbt/ciallo/runtime",
+  "unmbt/ciallo-native" @ciallo_native,
+  "unmbt/ciallo-log" @ciallo_log,
+  "unmbt/ciallo-mcp/stdio" @mcp_stdio,
+  "herta-ai/cyrene/packages/mem-core" @mem_core,
+  "herta-ai/cyrene/packages/mem-engine" @mem_engine,
+  "herta-ai/cyrene/packages/mem-mcp" @mem_mcp,
+  "herta-ai/cyrene/packages/mem-vfs" @mem_vfs,
+}
+
+supported_targets = "-all+native"
+
+options(
+  "allow-experimental-packages": [
+    "moonbitlang/core/async",
+    "moonbitlang/core/async/fs",
+    "moonbitlang/core/async/io",
+    "moonbitlang/core/async/stdio",
+  ],
+  "native-stub": [ "proc_stub.c" ],
+)

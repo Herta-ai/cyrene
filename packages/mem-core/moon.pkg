@@ -1,0 +1,18 @@
+import {
+  "moonbitlang/core/async",
+  "moonbitlang/core/encoding/utf8",
+  "moonbitlang/core/json",
+  "unmbt/webstd/crypto",
+  "unmbt/ciallo-config" @ciallo_config,
+  "bobzhang/yaml",
+}
+
+import {
+  "herta-ai/cyrene/packages/mem-core" @mem_core,
+} for "test"
+
+supported_targets = "-all+native"
+
+options(
+  "allow-experimental-packages": [ "moonbitlang/core/async" ],
+)

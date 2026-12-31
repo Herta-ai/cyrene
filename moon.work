@@ -1,0 +1,17 @@
+members = [
+  ".",
+  "../../unmbt/ciallo/packages/webstd",
+  "../../unmbt/ciallo/packages/kit-id",
+  "../../unmbt/ciallo/packages/ciallo",
+  "../../unmbt/ciallo/packages/adapter-native",
+  "../../unmbt/ciallo/packages/data-core",
+  "../../unmbt/ciallo/packages/orm",
+  "../../unmbt/ciallo/packages/driver-sqlite",
+  "../../unmbt/ciallo/packages/kit-config",
+  "../../unmbt/ciallo/packages/kit-log",
+  "../../unmbt/ciallo/packages/kit-resilience",
+  "../../unmbt/ciallo/packages/mcp",
+  "../../unmbt/ciallo/packages/testing",
+  "../../unmbt/cac",
+  "../../unmbt/clack",
+]

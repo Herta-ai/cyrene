@@ -1,0 +1,226 @@
+// Generated file, DON'T EDIT IT
+package "herta-ai/cyrene/packages/mem-core"
+
+import {
+  "moonbitlang/core/debug",
+  "moonbitlang/core/json",
+}
+
+// Values
+pub fn default_config() -> CyreneConfig
+
+pub fn estimate_tokens(String) -> Int32
+
+pub fn interpolate_env_json(@json.Json, Map[String, String]) -> @json.Json
+
+pub fn is_short_doc_id(String) -> Bool
+
+pub fn is_win32_reserved_name(String) -> Bool
+
+pub fn load_config_from_toml(String, Map[String, String]) -> CyreneConfig raise CyreneConfigError
+
+pub let max_frontmatter_bytes : Int32
+
+pub let max_frontmatter_keys : Int32
+
+pub fn normalize_entity(String) -> String
+
+pub fn parse_frontmatter(String) -> (Frontmatter?, String) raise FrontmatterError
+
+pub fn parse_mem_uri(String) -> MemUri raise UriError
+
+pub fn render_frontmatter(Frontmatter) -> String
+
+pub fn sha256_hex(String) -> String
+
+pub fn short_doc_id(String) -> String
+
+pub fn upsert_frontmatter(String, Frontmatter) -> String
+
+pub fn validate_rel_path(String) -> String raise UriError
+
+pub fn version() -> String
+
+// Errors
+#derive(Eq, @debug.Debug)
+pub(all) suberror CyreneConfigError {
+  TomlError(String)
+  InvalidType(field~ : String, expected~ : String)
+  InvalidValue(field~ : String, detail~ : String)
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) suberror FrontmatterError {
+  TooLarge(bytes~ : Int32, max_bytes~ : Int32)
+  TooManyKeys(count~ : Int32, max_keys~ : Int32)
+  InvalidYaml(String)
+  NotAMapping
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) suberror UriError {
+  InvalidScheme(String)
+  InvalidScope(String)
+  EmptyPath
+  PathTraversal(String)
+  ControlChar(String)
+  ReservedWin32Name(String)
+  InvalidMountAlias(String)
+}
+
+// Types and methods
+#derive(Eq, @debug.Debug)
+pub(all) struct ChatConfig {
+  enabled : Bool
+  base_url : String
+  api_key : String
+  model : String
+  timeout_ms : Int32
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) struct CyreneConfig {
+  storage : StorageConfig
+  daemon : DaemonConfig
+  mounts : Array[MountConfig]
+  embedding : EmbeddingConfig
+  rerank : RerankConfig
+  chat : ChatConfig
+}
+pub fn CyreneConfig::resolve_data_dir(Self, String) -> String
+pub fn CyreneConfig::resolve_memories_dir(Self, String) -> String
+pub fn CyreneConfig::resolve_skills_dir(Self, String) -> String
+
+#derive(Eq, @debug.Debug)
+pub(all) struct DaemonConfig {
+  host : String
+  idle_exit_seconds : Int32
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) enum DocKind {
+  CoreMemory
+  Episodic
+  Semantic
+  Resource
+  Skill
+}
+pub fn DocKind::from_string(String) -> Self?
+pub fn DocKind::to_string(Self) -> String
+pub impl Show for DocKind
+
+#derive(Eq, @debug.Debug)
+pub(all) struct EmbeddingConfig {
+  enabled : Bool
+  provider : String
+  base_url : String
+  api_key : String
+  model : String
+  dimension : Int32
+  quantization : String
+  timeout_ms : Int32
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) struct Frontmatter {
+  summary : String
+  category : String?
+  doc_kind : DocKind?
+  entities : Array[String]
+  links : Array[FrontmatterLink]
+  pinned : Bool
+  created_at : String?
+  valid_from : Int64?
+  superseded_at : Int64?
+  superseded_by : String?
+  extra : Map[String, String]
+}
+pub fn Frontmatter::empty() -> Self
+
+#derive(Eq, @debug.Debug)
+pub(all) struct FrontmatterLink {
+  rel : String
+  target : String
+  detail : String
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) struct MemUri {
+  raw : String
+  scope : String
+  mount_alias : String
+  rel_path : String
+  canonical : String
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) struct MountConfig {
+  mount_alias : String
+  path : String
+  writable : Bool
+  context : String
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) enum Origin {
+  AgentRemember
+  ResourceMount
+  WebImport
+  DreamDerived
+}
+pub fn Origin::from_string(String) -> Self?
+pub fn Origin::to_string(Self) -> String
+pub impl Show for Origin
+
+#derive(Eq, @debug.Debug)
+pub(all) enum RelationType {
+  Wikilink
+  Supersedes
+  Fixes
+  PartiallySupersededBy
+  Contradicts
+  RelatesTo
+}
+pub fn RelationType::from_string(String) -> Self?
+pub fn RelationType::is_symmetric(Self) -> Bool
+pub fn RelationType::to_string(Self) -> String
+pub impl Show for RelationType
+
+#derive(Eq, @debug.Debug)
+pub(all) struct RerankConfig {
+  enabled : Bool
+  base_url : String
+  api_key : String
+  model : String
+  timeout_ms : Int32
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) struct StorageConfig {
+  memories_dir : String
+  data_dir : String
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) enum TrustClass {
+  OperatorAuthored
+  ModelGenerated
+  ToolResult
+}
+pub fn TrustClass::from_string(String) -> Self?
+pub fn TrustClass::to_string(Self) -> String
+pub fn TrustClass::trust_weight(Self) -> Double
+pub impl Show for TrustClass
+
+pub(all) struct YieldBudget {
+  mut ops : Int32
+  threshold : Int32
+}
+pub fn YieldBudget::new(threshold? : Int32) -> Self
+pub fn YieldBudget::reset(Self) -> Unit
+pub async fn YieldBudget::tick(Self) -> Unit noraise
+pub async fn YieldBudget::tick_n(Self, Int32) -> Unit noraise
+
+// Type aliases
+
+// Traits

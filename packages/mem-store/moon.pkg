@@ -1,0 +1,22 @@
+import {
+  "moonbitlang/core/async",
+  "moonbitlang/core/json",
+  "unmbt/ciallo-driver-sqlite" @sqlite,
+  "unmbt/ciallo-orm/driver",
+  "unmbt/ciallo-orm/schema" @orm_schema,
+  "unmbt/ciallo-data/codec",
+  "huanguan-Q/roaring",
+  "herta-ai/cyrene/packages/mem-core" @mem_core,
+  "herta-ai/cyrene/packages/mem-parse" @mem_parse,
+  "herta-ai/cyrene/packages/mem-ai" @mem_ai,
+}
+
+import {
+  "herta-ai/cyrene/packages/mem-store" @mem_store,
+} for "test"
+
+supported_targets = "-all+native"
+
+options(
+  "allow-experimental-packages": [ "moonbitlang/core/async" ],
+)

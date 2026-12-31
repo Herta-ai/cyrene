@@ -1,0 +1,244 @@
+// Generated file, DON'T EDIT IT
+package "herta-ai/cyrene/packages/mem-engine"
+
+import {
+  "herta-ai/cyrene/packages/mem-ai",
+  "herta-ai/cyrene/packages/mem-core",
+  "herta-ai/cyrene/packages/mem-redact",
+  "herta-ai/cyrene/packages/mem-store",
+  "herta-ai/cyrene/packages/mem-vfs",
+  "moonbitlang/core/debug",
+}
+
+// Values
+pub fn assemble_context(Array[RankedCandidate], Int32, Array[String], explain? : Bool) -> AssembledContext
+
+pub fn authority_multiplier(String, String, Bool, Bool) -> Double
+
+pub fn build_fts5_query(String) -> String
+
+pub let consensus_bonus : Double
+
+pub let core_memory_token_limit : Int32
+
+pub fn episodic_heat_factor(String, Int32, Double) -> Double
+
+pub fn hub_idf_weight(Int64) -> Double
+
+pub fn position_aware_rerank_blend(Int32, Double) -> Double
+
+pub fn rrf_score(Int32, Double, k? : Double) -> Double
+
+pub async fn sync_missing_embeddings(@mem-store.MemStore, @mem-ai.EmbeddingClient, Int64, batch_size? : Int32, max_batches? : Int32) -> EmbedSummary raise @mem-store.StoreError
+
+pub async fn sync_mount_files(@mem-store.MemStore, @mem-vfs.MountEntry, @mem-vfs.IgnoreMatcher, Int64, @mem-core.YieldBudget, memories_dir? : String) -> SyncSummary raise @mem-store.StoreError
+
+pub fn top_rank_bonus(Int32) -> Double
+
+// Errors
+#derive(Eq, @debug.Debug)
+pub(all) suberror EngineError {
+  Core(String)
+  Vfs(String)
+  Store(String)
+  Validation(String)
+  CoreBudgetExceeded(tokens~ : Int32, limit~ : Int32)
+}
+pub fn EngineError::message(Self) -> String
+pub impl Show for EngineError
+
+// Types and methods
+#derive(Eq, @debug.Debug)
+pub(all) struct AssembledContext {
+  markdown : String
+  total_tokens_est : Int32
+  shown_count : Int32
+  total_candidates : Int32
+  collapsed_count : Int32
+  truncated : Bool
+  degraded_mode : Array[String]
+  hits : Array[RankedCandidate]
+}
+
+pub struct CyreneEngine {
+  home_dir : String
+  config : @mem-core.CyreneConfig
+  store : @mem-store.MemStore
+  mounts : @mem-vfs.MountTable
+  ignore : @mem-vfs.IgnoreMatcher
+  journal : @mem-vfs.UndoJournal
+  redactor : @mem-redact.Redactor
+  ledger : SessionRecallLedger
+  embed_client : @mem-ai.EmbeddingClient?
+  rerank_client : @mem-ai.RerankClient?
+  chat_client : @mem-ai.ChatClient?
+}
+pub async fn CyreneEngine::add_url_html(Self, String, String, String, now_sec? : Int64) -> RememberResult raise EngineError
+pub async fn CyreneEngine::boot_context(Self, max_tokens? : Int32, now_sec? : Int64) -> String raise EngineError
+pub async fn CyreneEngine::cleanup(Self) -> Int64 raise EngineError
+pub async fn CyreneEngine::close(Self) -> Unit
+pub async fn CyreneEngine::context(Self, Array[String], scope? : String, max_tokens? : Int32, session_id? : String, include_superseded? : Bool, explain? : Bool, now_sec? : Int64) -> AssembledContext raise EngineError
+pub async fn CyreneEngine::doctor(Self) -> DoctorReport raise EngineError
+pub async fn CyreneEngine::dream(Self, dry_run? : Bool, now_sec? : Int64) -> DreamReport raise EngineError
+pub async fn CyreneEngine::ls(Self, uri_prefix? : String, depth? : Int32) -> Array[LsEntry] raise EngineError
+pub async fn CyreneEngine::mount_directory(Self, String, String, writable? : Bool, context_desc? : String, now_sec? : Int64) -> SyncSummary raise EngineError
+pub async fn CyreneEngine::open(String, String, @mem-core.CyreneConfig, now_sec? : Int64, embed_client? : @mem-ai.EmbeddingClient, rerank_client? : @mem-ai.RerankClient, chat_client? : @mem-ai.ChatClient) -> Self raise EngineError
+pub async fn CyreneEngine::open_memory(String, @mem-core.CyreneConfig, embed_client? : @mem-ai.EmbeddingClient, rerank_client? : @mem-ai.RerankClient, chat_client? : @mem-ai.ChatClient) -> Self raise EngineError
+pub async fn CyreneEngine::patch(Self, String, String, String, expected_section_sha? : String, new_summary? : String, now_sec? : Int64) -> PatchOpResult raise EngineError
+pub async fn CyreneEngine::read(Self, Array[String], level? : String, start_line? : Int32, end_line? : Int32) -> Array[ReadResultItem] raise EngineError
+pub async fn CyreneEngine::remember(Self, String, String, String, String, entities? : Array[String], links? : Array[@mem-core.FrontmatterLink], supersedes? : String, valid_from? : Int64, now_sec? : Int64) -> RememberResult raise EngineError
+pub async fn CyreneEngine::search(Self, String, path_prefix? : String, include_superseded? : Bool, limit? : Int32, explain? : Bool, now_sec? : Int64) -> Array[SearchHitItem] raise EngineError
+pub async fn CyreneEngine::stats(Self) -> @mem-store.StoreStats raise EngineError
+pub async fn CyreneEngine::sync_all(Self, Int64) -> Array[SyncSummary] raise EngineError
+pub async fn CyreneEngine::sync_embeddings(Self, Int64, batch_size? : Int32, max_batches? : Int32) -> EmbedSummary raise EngineError
+pub async fn CyreneEngine::undo(Self, steps? : Int32, now_sec? : Int64) -> UndoOpResult raise EngineError
+
+#derive(Eq, @debug.Debug)
+pub(all) struct DoctorReport {
+  integrity_ok : Bool
+  orphan_temps_found : Int32
+  mounts_ok : Array[String]
+  mounts_missing : Array[String]
+  embed_fingerprint : String
+  embed_configured : Bool
+  rerank_configured : Bool
+  chat_configured : Bool
+  stats : @mem-store.StoreStats
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) struct DreamDuplicateCandidate {
+  uri_a : String
+  uri_b : String
+  similarity : Double
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) struct DreamLinkCandidate {
+  uri_a : String
+  uri_b : String
+  reason : String
+  score : Double
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) struct DreamReport {
+  dry_run : Bool
+  stale_episodic_uris : Array[String]
+  missing_link_candidates : Array[DreamLinkCandidate]
+  duplicate_candidates : Array[DreamDuplicateCandidate]
+  dirty_derived_uris : Array[String]
+  tier2_summaries : Array[String]
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) struct EmbedSummary {
+  processed : Int32
+  cached_skipped : Int32
+  failed : Bool
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) struct LsEntry {
+  uri : String
+  name : String
+  is_dir : Bool
+  l0_abstract : String
+  updated_at : Int64
+  child_count : Int32
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) struct PatchOpResult {
+  uri : String
+  doc_id : String
+  replaced_start_line : Int32
+  replaced_end_line : Int32
+  redacted_count : Int32
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) struct RankedCandidate {
+  file : @mem-store.FileRecord
+  best_chunk : @mem-store.ChunkRecord?
+  score : Double
+  explain : String
+  relation_hints : Array[String]
+  collapsed : Bool
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) struct ReadResultItem {
+  requested : String
+  uri : String
+  doc_id : String
+  found : Bool
+  level : String
+  origin : String
+  content : String
+  start_line : Int32
+  end_line : Int32
+  total_lines : Int32
+  excluded_by_ignore : String?
+  similar_uris : Array[String]
+  error_message : String
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) struct RememberResult {
+  uri : String
+  doc_id : String
+  local_path : String
+  redacted_count : Int32
+  superseded_uri : String?
+  duplicate_warning : String?
+  similar_uris : Array[String]
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) struct SearchHitItem {
+  uri : String
+  doc_id : String
+  l0_abstract : String
+  start_line : Int32
+  end_line : Int32
+  heading_path : String
+  snippet : String
+  score : Double
+  origin : String
+  superseded : Bool
+  explain : String
+}
+
+pub struct SessionRecallLedger {
+  max_sessions : Int32
+  max_uris_per_session : Int32
+  // private fields
+}
+pub fn SessionRecallLedger::clear_session(Self, String) -> Unit
+pub fn SessionRecallLedger::mark_seen(Self, String, String, String) -> Unit
+pub fn SessionRecallLedger::new(max_sessions? : Int32, max_uris_per_session? : Int32) -> Self
+pub fn SessionRecallLedger::session_count(Self) -> Int32
+pub fn SessionRecallLedger::was_seen_unchanged(Self, String, String, String) -> Bool
+
+#derive(Eq, @debug.Debug)
+pub(all) struct SyncSummary {
+  mount_alias : String
+  scanned : Int32
+  indexed : Int32
+  unchanged : Int32
+  deleted : Int32
+  root_missing : Bool
+  circuit_breaker_tripped : Bool
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) struct UndoOpResult {
+  undone_count : Int32
+  restored_uris : Array[String]
+  removed_uris : Array[String]
+}
+
+// Type aliases
+
+// Traits

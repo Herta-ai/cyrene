@@ -1,0 +1,135 @@
+// Generated file, DON'T EDIT IT
+package "herta-ai/cyrene/packages/mem-ai"
+
+import {
+  "moonbitlang/core/debug",
+  "moonbitlang/core/json",
+  "unmbt/ciallo-native",
+  "unmbt/ciallo-resilience",
+  "unmbt/ciallo/runtime",
+}
+
+// Values
+pub fn canonical_quant_type(String) -> String
+
+pub fn compute_embed_fingerprint(String, String, Int32, String, chunk_cfg? : String) -> String
+
+pub fn cosine_similarity(Array[Double], Array[Double]) -> Double
+
+pub fn decode_quantized(QuantizedVec) -> Array[Double]
+
+pub fn default_http_client(timeout_ms? : Int32, max_response_bytes? : Int64) -> @ciallo-native.NativeHttpClient
+
+pub fn dot_quantized(Array[Double], QuantizedVec) -> Double
+
+pub fn encode_f32_le(Array[Double]) -> QuantizedVec
+
+pub fn l2_normalize(Array[Double]) -> Array[Double]
+
+pub fn parse_or_repair_json(String) -> @json.Json raise AiError
+
+pub async fn post_json_resilient(&@runtime.HttpClient, @ciallo-resilience.CircuitBreaker, String, String, @json.Json, Int32, max_retries? : Int32) -> @json.Json raise AiError
+
+pub let quant_type_f32_le : String
+
+pub let quant_type_int8_sym : String
+
+pub fn quantize_int8_sym(Array[Double]) -> QuantizedVec
+
+pub fn quantize_vec(Array[Double], String) -> QuantizedVec
+
+pub fn strip_markdown_fences(String) -> String
+
+// Errors
+#derive(Eq, @debug.Debug)
+pub(all) suberror AiError {
+  Timeout(String)
+  HttpStatus(Int32, String)
+  ParseError(String)
+  CircuitOpen(String)
+  InvalidVector(String)
+}
+pub fn AiError::message(Self) -> String
+
+// Types and methods
+pub struct ChatClient {
+  config : ChatClientConfig
+  client : &@runtime.HttpClient
+  breaker : @ciallo-resilience.CircuitBreaker
+  max_retries : Int32
+}
+pub fn ChatClient::ChatClient(ChatClientConfig, client? : &@runtime.HttpClient, breaker? : @ciallo-resilience.CircuitBreaker, max_retries? : Int32) -> Self
+pub fn ChatClient::breaker(Self) -> @ciallo-resilience.CircuitBreaker
+pub async fn ChatClient::complete_json(Self, String, String) -> @json.Json raise AiError
+pub async fn ChatClient::complete_json_fail_open(Self, String, String) -> @json.Json? noraise
+pub async fn ChatClient::complete_text(Self, String, String) -> String raise AiError
+pub fn ChatClient::config(Self) -> ChatClientConfig
+
+#derive(Eq, @debug.Debug)
+pub(all) struct ChatClientConfig {
+  base_url : String
+  api_key : String
+  model : String
+  timeout_ms : Int32
+  temperature : Double
+  max_tokens : Int32?
+}
+pub fn ChatClientConfig::ChatClientConfig(base_url? : String, api_key? : String, model? : String, timeout_ms? : Int32, temperature? : Double, max_tokens? : Int32) -> Self
+
+pub struct EmbeddingClient {
+  config : EmbeddingClientConfig
+  client : &@runtime.HttpClient
+  breaker : @ciallo-resilience.CircuitBreaker
+  max_retries : Int32
+}
+pub fn EmbeddingClient::EmbeddingClient(EmbeddingClientConfig, client? : &@runtime.HttpClient, breaker? : @ciallo-resilience.CircuitBreaker, max_retries? : Int32) -> Self
+pub fn EmbeddingClient::breaker(Self) -> @ciallo-resilience.CircuitBreaker
+pub fn EmbeddingClient::config(Self) -> EmbeddingClientConfig
+pub async fn EmbeddingClient::embed_batch(Self, Array[String], timeout_ms? : Int32) -> Array[Array[Double]] raise AiError
+pub async fn EmbeddingClient::embed_batch_fail_open(Self, Array[String]) -> Array[Array[Double]]? noraise
+pub async fn EmbeddingClient::embed_one_fail_open(Self, String) -> Array[Double]? noraise
+pub fn EmbeddingClient::fingerprint(Self, chunk_cfg? : String) -> String
+
+#derive(Eq, @debug.Debug)
+pub(all) struct EmbeddingClientConfig {
+  base_url : String
+  api_key : String
+  model : String
+  dimension : Int32
+  quantization : String
+  timeout_ms : Int32
+}
+pub fn EmbeddingClientConfig::EmbeddingClientConfig(base_url? : String, api_key? : String, model? : String, dimension? : Int32, quantization? : String, timeout_ms? : Int32) -> Self
+
+#derive(Eq, @debug.Debug)
+pub(all) struct QuantizedVec {
+  quant_type : String
+  scale_factor : Double
+  vec_blob : Bytes
+  dim : Int32
+}
+
+pub struct RerankClient {
+  config : RerankClientConfig
+  client : &@runtime.HttpClient
+  breaker : @ciallo-resilience.CircuitBreaker
+  max_retries : Int32
+}
+pub fn RerankClient::RerankClient(RerankClientConfig, client? : &@runtime.HttpClient, breaker? : @ciallo-resilience.CircuitBreaker, max_retries? : Int32) -> Self
+pub fn RerankClient::breaker(Self) -> @ciallo-resilience.CircuitBreaker
+pub fn RerankClient::config(Self) -> RerankClientConfig
+pub async fn RerankClient::rerank(Self, String, Array[String]) -> Array[Double] raise AiError
+pub async fn RerankClient::rerank_fail_open(Self, String, Array[String]) -> Array[Double]? noraise
+
+#derive(Eq, @debug.Debug)
+pub(all) struct RerankClientConfig {
+  base_url : String
+  api_key : String
+  model : String
+  timeout_ms : Int32
+}
+pub fn RerankClientConfig::RerankClientConfig(base_url? : String, api_key? : String, model? : String, timeout_ms? : Int32) -> Self
+
+// Type aliases
+
+// Traits

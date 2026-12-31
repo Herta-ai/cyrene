@@ -1,0 +1,21 @@
+import {
+  "moonbitlang/core/async",
+  "moonbitlang/core/json",
+  "moonbitlang/core/encoding/utf8",
+  "unmbt/webstd/http",
+  "unmbt/webstd/crypto",
+  "unmbt/ciallo/runtime",
+  "unmbt/ciallo-native" @ciallo_native,
+  "unmbt/ciallo-resilience" @resilience,
+  "ZSY2221/json_repair",
+}
+
+import {
+  "herta-ai/cyrene/packages/mem-ai" @mem_ai,
+} for "test"
+
+supported_targets = "-all+native"
+
+options(
+  "allow-experimental-packages": [ "moonbitlang/core/async" ],
+)

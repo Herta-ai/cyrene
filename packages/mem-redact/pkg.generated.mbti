@@ -1,0 +1,65 @@
+// Generated file, DON'T EDIT IT
+package "herta-ai/cyrene/packages/mem-redact"
+
+import {
+  "moonbitlang/core/debug",
+}
+
+// Values
+pub fn build_shadow_view(String) -> ShadowView
+
+pub fn is_bidi_control(Char) -> Bool
+
+pub fn is_default_ignorable(Char) -> Bool
+
+pub fn neutralize_origin_lines(String) -> String
+
+pub fn strip_ansi_and_bidi(String) -> String
+
+// Errors
+
+// Types and methods
+#derive(Eq, @debug.Debug)
+pub(all) struct AcMatch {
+  pattern_index : Int32
+  start : Int32
+  end : Int32
+}
+
+type AhoCorasick
+pub fn AhoCorasick::find_all(Self, String) -> Array[AcMatch]
+pub fn AhoCorasick::new(Array[String]) -> Self
+
+#derive(Eq, @debug.Debug)
+pub(all) struct RedactionFinding {
+  kind : String
+  start : Int32
+  end : Int32
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) struct RedactionResult {
+  sanitized : Sanitized
+  redacted_count : Int32
+  findings : Array[RedactionFinding]
+}
+
+type Redactor
+pub fn Redactor::default() -> Self
+pub fn Redactor::redact(Self, String) -> RedactionResult
+pub fn Redactor::with_custom_words(Array[String]) -> Self
+
+#derive(Eq, @debug.Debug)
+type Sanitized
+pub fn Sanitized::as_str(Self) -> String
+
+#derive(Eq, @debug.Debug)
+pub(all) struct ShadowView {
+  shadow : String
+  orig_starts : Array[Int32]
+  orig_ends : Array[Int32]
+}
+
+// Type aliases
+
+// Traits

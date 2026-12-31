@@ -1,0 +1,77 @@
+// Generated file, DON'T EDIT IT
+package "herta-ai/cyrene/packages/mem-parse"
+
+import {
+  "moonbitlang/core/debug",
+}
+
+// Values
+pub fn chunk_markdown(String, config? : ChunkConfig) -> Array[ParsedChunk]
+
+pub fn estimate_tokens(String) -> Int32
+
+pub fn extract_code_doc(String, String) -> ExtractedDoc
+
+pub fn extract_markdown_doc(String, frontmatter_summary? : String, fallback_title? : String) -> ExtractedDoc
+
+pub fn extract_snippet(String, Array[String], Int32, Int32, max_lines? : Int32) -> String
+
+pub fn extract_web_markdown(String, url? : String) -> (String, String)
+
+pub fn extract_wikilinks(String) -> Array[String]
+
+pub fn format_heading_breadcrumb(Array[String]) -> String
+
+pub fn sha256_text(String) -> String
+
+pub fn tokenize_for_fts(String) -> String
+
+pub fn tokenize_query_terms(String) -> Array[String]
+
+// Errors
+
+// Types and methods
+#derive(Eq, @debug.Debug)
+pub(all) struct ChunkConfig {
+  target_chars : Int32
+  overlap_chars : Int32
+  window_chars : Int32
+}
+pub fn ChunkConfig::default() -> Self
+
+#derive(Eq, @debug.Debug)
+pub(all) struct ExtractedDoc {
+  title : String
+  l0_abstract : String
+  l1_overview : String
+  headings : Array[HeadingNode]
+  wikilinks : Array[String]
+  code_symbols : Array[String]
+  keep_tokens : Array[String]
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) struct HeadingNode {
+  level : Int32
+  text : String
+  line : Int32
+  end_line : Int32
+  section_sha256 : String
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) struct ParsedChunk {
+  seq : Int32
+  heading_path : String
+  start_line : Int32
+  end_line : Int32
+  token_est : Int32
+  chunk_sha256 : String
+  content : String
+  heading_tokens : String
+  body_tokens : String
+}
+
+// Type aliases
+
+// Traits

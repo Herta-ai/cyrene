@@ -1,0 +1,145 @@
+// Generated file, DON'T EDIT IT
+package "herta-ai/cyrene/packages/mem-vfs"
+
+import {
+  "herta-ai/cyrene/packages/mem-core",
+  "herta-ai/cyrene/packages/mem-redact",
+  "moonbitlang/core/debug",
+}
+
+// Values
+pub fn apply_unique_patch(String, String, String) -> PatchResult raise VfsError
+
+pub async fn atomic_write_bytes(String, Bytes, String) -> Unit raise VfsError
+
+pub async fn atomic_write_sanitized(String, @mem-redact.Sanitized, String) -> Unit raise VfsError
+
+pub async fn atomic_write_text(String, String, String) -> Unit raise VfsError
+
+pub async fn cleanup_orphan_temps(String, min_age_sec? : Int64, now_sec? : Int64) -> Int32 noraise
+
+pub fn default_ignore_patterns() -> Array[String]
+
+pub async fn export_mempack(String, String, IgnoreMatcher) -> Int32 raise VfsError
+
+pub async fn import_mempack(String, String) -> Int32 raise VfsError
+
+pub fn is_supported_text_ext(String) -> Bool
+
+pub let max_indexable_file_bytes : Int64
+
+pub fn normalize_local_path(String) -> String
+
+pub let racy_window_sec : Int64
+
+pub async fn read_binary_file(String) -> Bytes raise VfsError
+
+pub async fn read_text_file(String) -> String raise VfsError
+
+pub async fn scan_mount(MountEntry, IgnoreMatcher, Int64, @mem-core.YieldBudget, only_supported_ext? : Bool) -> ScanResult noraise
+
+// Errors
+#derive(Eq, @debug.Debug)
+pub(all) suberror VfsError {
+  MountNotFound
+  ReadOnlyMount
+  RootMissing(String)
+  PathEscape(String)
+  FileTooLarge(Int64)
+  IoError(String)
+  PatchError(String)
+  JournalEmpty
+  InvalidUri(String)
+}
+pub impl Show for VfsError
+
+// Types and methods
+type IgnoreMatcher
+pub fn IgnoreMatcher::add_gitignore_text(Self, String, base_prefix? : String) -> Unit
+pub fn IgnoreMatcher::add_pattern(Self, String, base_prefix? : String) -> Unit
+pub fn IgnoreMatcher::clone(Self) -> Self
+pub fn IgnoreMatcher::default() -> Self
+pub fn IgnoreMatcher::empty() -> Self
+pub fn IgnoreMatcher::from_patterns(Array[String]) -> Self
+pub fn IgnoreMatcher::is_ignored(Self, String, Bool) -> String?
+pub fn IgnoreMatcher::rule_count(Self) -> Int32
+pub fn IgnoreMatcher::with_defaults(Array[String]) -> Self
+
+#derive(Eq, @debug.Debug)
+pub(all) struct JournalEntry {
+  id : String
+  timestamp_sec : Int64
+  op : JournalOp
+  uri : String
+  local_path : String
+  had_previous : Bool
+  previous_content : String
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) enum JournalOp {
+  Create
+  Update
+  Delete
+}
+pub fn JournalOp::from_string(String) -> Self?
+pub fn JournalOp::to_string(Self) -> String
+pub impl Show for JournalOp
+
+#derive(Eq, @debug.Debug)
+pub(all) struct MountEntry {
+  mount_alias : String
+  local_path : String
+  writable : Bool
+  context_desc : String
+}
+
+type MountTable
+pub fn MountTable::add_mount(Self, MountEntry) -> Unit
+pub fn MountTable::from_config(String, Array[@mem-core.MountConfig], memories_dir? : String) -> Self
+pub fn MountTable::get_mount(Self, String) -> MountEntry?
+pub fn MountTable::list_mounts(Self) -> Array[MountEntry]
+pub fn MountTable::memories_override(Self) -> String
+pub fn MountTable::new(String, memories_dir? : String) -> Self
+pub fn MountTable::remove_mount(Self, String) -> Bool
+pub fn MountTable::resolve_uri(Self, String) -> (MountEntry, @mem-core.MemUri, String) raise VfsError
+pub fn MountTable::resolve_writable_uri(Self, String) -> (MountEntry, @mem-core.MemUri, String) raise VfsError
+
+#derive(Eq, @debug.Debug)
+pub(all) struct PatchResult {
+  patched_content : String
+  replaced_start_line : Int32
+  replaced_end_line : Int32
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) struct ScanResult {
+  mount_alias : String
+  files : Array[ScannedFile]
+  root_missing : Bool
+  skipped_count : Int32
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) struct ScannedFile {
+  uri : String
+  mount_alias : String
+  rel_path : String
+  local_path : String
+  mtime_ns : Int64
+  byte_size : Int64
+  is_racy : Bool
+}
+
+type UndoJournal
+pub fn UndoJournal::journal_dir(Self) -> String
+pub async fn UndoJournal::list_entries(Self) -> Array[JournalEntry] raise VfsError
+pub fn UndoJournal::max_steps(Self) -> Int32
+pub fn UndoJournal::new(String, max_steps? : Int32) -> Self
+pub async fn UndoJournal::record_before_delete(Self, String, String, Int64) -> JournalEntry raise VfsError
+pub async fn UndoJournal::record_before_write(Self, String, String, Int64) -> JournalEntry raise VfsError
+pub async fn UndoJournal::undo_last(Self, steps? : Int32) -> Array[JournalEntry] raise VfsError
+
+// Type aliases
+
+// Traits

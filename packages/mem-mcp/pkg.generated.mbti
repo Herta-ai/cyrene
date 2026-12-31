@@ -1,0 +1,38 @@
+// Generated file, DON'T EDIT IT
+package "herta-ai/cyrene/packages/mem-mcp"
+
+import {
+  "herta-ai/cyrene/packages/mem-engine",
+  "moonbitlang/core/json",
+  "unmbt/ciallo-mcp",
+  "unmbt/ciallo/core",
+}
+
+// Values
+pub fn build_daemon_http_app(@mem-engine.CyreneEngine, String, on_shutdown? : () -> Unit, now_sec? : () -> Int64, local_only? : Bool) -> @core.App raise @core.AppBuildError
+
+pub fn build_mcp_server(@mem-engine.CyreneEngine, now_sec? : () -> Int64, local_only? : Bool) -> @ciallo-mcp.McpServer
+
+pub fn cyrene_mcp_instructions() -> String
+
+pub fn schema_mem_context() -> @json.Json
+
+pub fn schema_mem_ls() -> @json.Json
+
+pub fn schema_mem_patch() -> @json.Json
+
+pub fn schema_mem_read() -> @json.Json
+
+pub fn schema_mem_remember() -> @json.Json
+
+pub fn schema_mem_search() -> @json.Json
+
+pub fn schema_mem_undo() -> @json.Json
+
+// Errors
+
+// Types and methods
+
+// Type aliases
+
+// Traits

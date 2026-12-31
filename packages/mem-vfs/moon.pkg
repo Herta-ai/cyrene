@@ -1,0 +1,23 @@
+import {
+  "moonbitlang/core/async",
+  "moonbitlang/core/async/fs",
+  "moonbitlang/core/encoding/utf8",
+  "moonbitlang/core/json",
+  "herta-ai/cyrene/packages/mem-core" @mem_core,
+  "herta-ai/cyrene/packages/mem-redact" @mem_redact,
+  "bobzhang/difflib",
+  "hustcer/fzip",
+}
+
+import {
+  "herta-ai/cyrene/packages/mem-vfs" @mem_vfs,
+} for "test"
+
+supported_targets = "-all+native"
+
+options(
+  "allow-experimental-packages": [
+    "moonbitlang/core/async",
+    "moonbitlang/core/async/fs",
+  ],
+)
